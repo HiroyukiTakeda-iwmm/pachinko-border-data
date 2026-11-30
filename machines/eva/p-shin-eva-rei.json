@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "p-shin-eva-rei",
+  "name": "Pシン・エヴァンゲリオン Type レイ",
+  "shortName": "シン・エヴァ Typeレイ",
+  "maker": "ビスティ",
+  "format": "P",
+  "category": "middle",
+  "releaseDate": "2023-12-18",
+  "spec": {
+    "jackpotProbability": 319.7,
+    "rushEntryRate": 0.73,
+    "rushContinuationRate": 0.81,
+    "hasLuckyTrigger": false,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 200,
+    "rushSpeedBallsPerHour": 24000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "rates": {
+      "25": 17.1,
+      "28": 18.1,
+      "30": 18.6,
+      "33": 19.5,
+      "40": 21.3
+    }
+  },
+  "tags": [
+    "ミドル",
+    "319",
+    "V-ST",
+    "エヴァ",
+    "定番"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/bisty/198829/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}

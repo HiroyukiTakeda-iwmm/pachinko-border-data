@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "updatedAt": "2026-11-30T04:01:53Z",
+  "machines": [
+    {
+      "id": "e-bancho-kan-no-itadaki",
+      "name": "eぱちんこ押忍！番長 漢の頂",
+      "shortName": "e押忍！番長 漢の頂",
+      "maker": "大都技研",
+      "format": "e",
+      "category": "light_middle",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 179.5,
+      "equalBorder": 17.1,
+      "file": "bancho/e-bancho-kan-no-itadaki.json",
+      "tags": [
+        "スマパチ",
+        "179",
+        "LT",
+        "大都技研"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-bluelock",
+      "name": "eフィーバーブルーロック",
+      "shortName": "eブルーロック",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 17.4,
+      "file": "bluelock/e-bluelock.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT3.0+",
+        "SANKYO"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-enen-2-99",
+      "name": "eフィーバー炎炎ノ消防隊2 99ver.",
+      "shortName": "e炎炎ノ消防隊2 99ver",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "amadeji",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 99.9,
+      "equalBorder": 17.1,
+      "file": "enen/e-enen-2-99.json",
+      "tags": [
+        "スマパチ",
+        "甘デジ",
+        "99",
+        "LT"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-enen-2-shinra",
+      "name": "eフィーバー炎炎ノ消防隊2 シンラver.",
+      "shortName": "e炎炎ノ消防隊2 シンラ",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 16.7,
+      "file": "enen/e-enen-2-shinra.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT3.0+",
+        "SANKYO"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-garo-12-kyokugen",
+      "name": "e牙狼12 黄金騎士極限",
+      "shortName": "e牙狼12 黄金騎士極限",
+      "maker": "サンセイR＆D",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 437.4,
+      "equalBorder": 17.2,
+      "file": "garo/e-garo-12-kyokugen.json",
+      "tags": [
+        "スマパチ",
+        "437",
+        "LT3.0+",
+        "牙狼"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-gundam-seed-climax",
+      "name": "eフィーバー機動戦士ガンダムSEED クライマックス",
+      "shortName": "eガンダムSEED クライマックス",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 16.7,
+      "file": "gundam/e-gundam-seed-climax.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "ガンダム",
+        "新台"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-hokuto-10",
+      "name": "e北斗の拳10",
+      "shortName": "e北斗の拳10",
+      "maker": "サミー",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 348.6,
+      "equalBorder": 17.1,
+      "file": "hokuto/e-hokuto-10.json",
+      "tags": [
+        "スマパチ",
+        "348",
+        "LT",
+        "北斗の拳"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-hokuto-11-boukyousei",
+      "name": "e北斗の拳11 暴凶星",
+      "shortName": "e北斗の拳11 暴凶星",
+      "maker": "サミー",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.8,
+      "equalBorder": 16.8,
+      "file": "hokuto/e-hokuto-11-boukyousei.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT3.0+",
+        "北斗の拳",
+        "主力"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-index-3",
+      "name": "eとある魔術の禁書目録3",
+      "shortName": "eとある魔術の禁書目録3",
+      "maker": "藤商事",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 348,
+      "equalBorder": 17.8,
+      "file": "toaru/e-index-3.json",
+      "tags": [
+        "スマパチ",
+        "348",
+        "LT3.0+",
+        "新台"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-karakuri-2-maou",
+      "name": "eフィーバーからくりサーカス2 魔王ver.",
+      "shortName": "eからくりサーカス2 魔王",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 18.1,
+      "file": "karakuri/e-karakuri-2-maou.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT",
+        "SANKYO"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-kinnikuman",
+      "name": "eフィーバーキン肉マン",
+      "shortName": "eキン肉マン",
+      "maker": "SANKYO",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 17,
+      "file": "kinnikuman/e-kinnikuman.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT",
+        "SANKYO"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-lycoris-recoil",
+      "name": "eリコリス・リコイル",
+      "shortName": "eリコリス・リコイル",
+      "maker": "ニューギン",
+      "format": "e",
+      "category": "middle",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 259.7,
+      "equalBorder": 16.6,
+      "file": "lycoris/e-lycoris-recoil.json",
+      "tags": [
+        "スマパチ",
+        "259",
+        "LT",
+        "ニューギン"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-madoka-3-jikansoko",
+      "name": "e魔法少女まどか☆マギカ3 時間遡行〜始まりの願い〜",
+      "shortName": "eまどか3 時間遡行",
+      "maker": "京楽",
+      "format": "e",
+      "category": "middle",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 319.9,
+      "equalBorder": 20,
+      "file": "madoka/e-madoka-3-jikansoko.json",
+      "tags": [
+        "スマパチ",
+        "319",
+        "LT",
+        "京楽"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-rezero-onigakari-2",
+      "name": "e Re:ゼロから始める異世界生活 鬼がかり2",
+      "shortName": "eリゼロ 鬼がかり2",
+      "maker": "大都技研",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 349.9,
+      "equalBorder": 16,
+      "file": "rezero/e-rezero-onigakari-2.json",
+      "tags": [
+        "スマパチ",
+        "349",
+        "リゼロ",
+        "大都技研",
+        "主力"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-shin-eva-gendou",
+      "name": "eシン・エヴァンゲリオン Type ゲンドウ",
+      "shortName": "eシン・エヴァ ゲンドウ",
+      "maker": "ジェイビー",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 349.9,
+      "equalBorder": 17.3,
+      "file": "eva/e-shin-eva-gendou.json",
+      "tags": [
+        "スマパチ",
+        "349",
+        "V-ST",
+        "エヴァ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "e-tokyo-ghoul",
+      "name": "e東京喰種",
+      "shortName": "e東京喰種",
+      "maker": "ビスティ",
+      "format": "e",
+      "category": "max_lt",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 399.9,
+      "equalBorder": 16.7,
+      "file": "tokyo-ghoul/e-tokyo-ghoul.json",
+      "tags": [
+        "スマパチ",
+        "399",
+        "LT",
+        "主力"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-eva-15-129",
+      "name": "Pエヴァンゲリオン15 未来への咆哮 Y 129ver.",
+      "shortName": "エヴァ15 129ver",
+      "maker": "ビスティ",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 129.8,
+      "equalBorder": 17.3,
+      "file": "eva/p-eva-15-129.json",
+      "tags": [
+        "ライト",
+        "129",
+        "V-ST",
+        "エヴァ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-eva-15-special",
+      "name": "P新世紀エヴァンゲリオン15 未来への咆哮 SPECIAL EDITION",
+      "shortName": "銀エヴァ15 (199)",
+      "maker": "ビスティ",
+      "format": "P",
+      "category": "light_middle",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 199.2,
+      "equalBorder": 17.5,
+      "file": "eva/p-eva-15-special.json",
+      "tags": [
+        "ライトミドル",
+        "199",
+        "V-ST",
+        "エヴァ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-hokuto-jibo",
+      "name": "デジハネP北斗の拳 慈母",
+      "shortName": "P北斗の拳 慈母",
+      "maker": "サミー",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 79.9,
+      "equalBorder": 17.5,
+      "file": "hokuto/p-hokuto-jibo.json",
+      "tags": [
+        "甘デジ",
+        "79",
+        "LT",
+        "北斗の拳"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-kanokari-light",
+      "name": "Pフィーバー彼女、お借りします LT-Light ver.",
+      "shortName": "Pかのかり Light（デカヘソ）",
+      "maker": "SANKYO",
+      "format": "P",
+      "category": "light_middle",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 189.7,
+      "equalBorder": 30.9,
+      "file": "kanokari/p-kanokari-light.json",
+      "tags": [
+        "ライトミドル",
+        "189",
+        "LT",
+        "超デカスタート",
+        "デカヘソ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-ooumi-5",
+      "name": "P大海物語5",
+      "shortName": "P大海物語5",
+      "maker": "三洋",
+      "format": "P",
+      "category": "middle",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 319.6,
+      "equalBorder": 17.7,
+      "file": "umi/p-ooumi-5.json",
+      "tags": [
+        "ミドル",
+        "319",
+        "海物語",
+        "確変ループ",
+        "定番"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-ooumi-5-special",
+      "name": "P大海物語5スペシャル",
+      "shortName": "P大海物語5スペシャル",
+      "maker": "三洋",
+      "format": "P",
+      "category": "middle",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 319.6,
+      "equalBorder": 17.7,
+      "file": "umi/p-ooumi-5-special.json",
+      "tags": [
+        "ミドル",
+        "319",
+        "海物語",
+        "遊タイム",
+        "定番"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-rezero-2-129",
+      "name": "ぱちんこ Re:ゼロから始める異世界生活 season2 129ver.",
+      "shortName": "Pリゼロ2 129ver",
+      "maker": "大都技研",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 129.9,
+      "equalBorder": 15.8,
+      "file": "rezero/p-rezero-2-129.json",
+      "tags": [
+        "ライト",
+        "129",
+        "LT",
+        "リゼロ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-rezero-2-249",
+      "name": "ぱちんこ Re:ゼロから始める異世界生活 season2 249ver.",
+      "shortName": "Pリゼロ2 249ver",
+      "maker": "大都技研",
+      "format": "P",
+      "category": "light_middle",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 249.9,
+      "equalBorder": 16.2,
+      "file": "rezero/p-rezero-2-249.json",
+      "tags": [
+        "ライトミドル",
+        "249",
+        "LT",
+        "リゼロ"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-shin-eva-rei",
+      "name": "Pシン・エヴァンゲリオン Type レイ",
+      "shortName": "シン・エヴァ Typeレイ",
+      "maker": "ビスティ",
+      "format": "P",
+      "category": "middle",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 319.7,
+      "equalBorder": 17.1,
+      "file": "eva/p-shin-eva-rei.json",
+      "tags": [
+        "ミドル",
+        "319",
+        "V-ST",
+        "エヴァ",
+        "定番"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-symphogear-4-light",
+      "name": "Pフィーバー戦姫絶唱シンフォギア4 Light ver.",
+      "shortName": "Pシンフォギア4 Light",
+      "maker": "SANKYO",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": true,
+      "jackpotProbability": 99.9,
+      "equalBorder": 17.7,
+      "file": "symphogear/p-symphogear-4-light.json",
+      "tags": [
+        "甘デジ",
+        "99",
+        "LT",
+        "シンフォギア"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "p-unicorn-2-sairai",
+      "name": "Pフィーバー機動戦士ガンダムユニコーン 再来",
+      "shortName": "Pユニコーン2 再来",
+      "maker": "SANKYO",
+      "format": "P",
+      "category": "middle",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 319.7,
+      "equalBorder": 16.8,
+      "file": "gundam/p-unicorn-2-sairai.json",
+      "tags": [
+        "ミドル",
+        "319",
+        "ガンダム",
+        "SANKYO"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "pa-okinawa-5-yozakura-99",
+      "name": "PAスーパー海物語IN沖縄5 夜桜超旋風99ver.",
+      "shortName": "PA沖海5 夜桜99",
+      "maker": "三洋",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 99.9,
+      "equalBorder": 19.7,
+      "file": "umi/pa-okinawa-5-yozakura-99.json",
+      "tags": [
+        "甘デジ",
+        "99",
+        "海物語",
+        "高継続"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "pa-ooumi-5-agnes",
+      "name": "PA大海物語5 Withアグネス・ラム",
+      "shortName": "PA大海5 アグネスラム",
+      "maker": "三洋",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 99.9,
+      "equalBorder": 18.3,
+      "file": "umi/pa-ooumi-5-agnes.json",
+      "tags": [
+        "甘デジ",
+        "99",
+        "海物語",
+        "遊タイム",
+        "定番"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "pa-shinkai",
+      "name": "PA新海物語",
+      "shortName": "PA新海物語",
+      "maker": "三洋",
+      "format": "P",
+      "category": "amadeji",
+      "hasLuckyTrigger": false,
+      "jackpotProbability": 99.9,
+      "equalBorder": 18.5,
+      "file": "umi/pa-shinkai.json",
+      "tags": [
+        "甘デジ",
+        "99",
+        "海物語",
+        "遊タイム",
+        "1パチ定番"
+      ],
+      "version": "1.0.0",
+      "lastUpdated": "2026-11-30"
+    }
+  ]
+}

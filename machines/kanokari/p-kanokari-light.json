@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "p-kanokari-light",
+  "name": "Pフィーバー彼女、お借りします LT-Light ver.",
+  "shortName": "Pかのかり Light（デカヘソ）",
+  "maker": "SANKYO",
+  "format": "P",
+  "category": "light_middle",
+  "releaseDate": "2026-01-05",
+  "spec": {
+    "jackpotProbability": 189.7,
+    "rushEntryRate": null,
+    "rushContinuationRate": 0.86,
+    "hasLuckyTrigger": true,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 340,
+    "rushSpeedBallsPerHour": 24000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "rates": {
+      "25": 30.9,
+      "28": 32.4,
+      "30": 33.4,
+      "33": 34.7,
+      "40": 37.6
+    }
+  },
+  "tags": [
+    "ライトミドル",
+    "189",
+    "LT",
+    "超デカスタート",
+    "デカヘソ"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/sankyo/250938/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}

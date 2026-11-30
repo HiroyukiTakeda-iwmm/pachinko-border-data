@@ -1,0 +1,40 @@
+{
+  "name": "pachinko-border-data",
+  "version": "1.0.0",
+  "description": "パチンコ回転数カウンター（KaitenChecker）向け 交換率別ボーダー・スペックデータリポジトリ",
+  "type": "module",
+  "author": "Hiroyuki Takeda (iWMM Works)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HiroyukiTakeda-iwmm/pachinko-border-data.git"
+  },
+  "keywords": [
+    "pachinko",
+    "border",
+    "expected-value",
+    "data",
+    "json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "validate:schema": "node scripts/validate.mjs --schema-only",
+    "validate:index": "node scripts/validate.mjs --index-only",
+    "sync:index": "node scripts/sync-index.mjs",
+    "export:preset": "node scripts/export-preset-bundle.mjs",
+    "quality": "node scripts/quality-report.mjs",
+    "quality:json": "node scripts/quality-report.mjs --json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/HiroyukiTakeda-iwmm/pachinko-border-data/main/schemas/machine.schema.json",
+  "title": "Pachinko Machine Border Data",
+  "description": "パチンコ機種の交換率別ボーダー回転数および基礎スペックデータスキーマ (v1)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "shortName",
+    "maker",
+    "format",
+    "category",
+    "spec",
+    "borders",
+    "provenance",
+    "author",
+    "version",
+    "lastUpdated"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "一意識別子（kebab-case）"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "正式機種名"
+    },
+    "shortName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UI 表示用の短縮名"
+    },
+    "maker": {
+      "type": "string",
+      "minLength": 1,
+      "description": "メーカー名"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["P", "e"],
+      "description": "P機（従来機）または e機（スマパチ）"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["max_lt", "middle", "light_middle", "amadeji", "other"],
+      "description": "スペック帯（max_lt: 1/349〜399・LT特化 / middle: 1/319前後 / light_middle: 1/199前後 / amadeji: 1/99前後 / other: 羽根モノ・特殊）"
+    },
+    "releaseDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+      "description": "導入日（YYYY-MM-DD または YYYY-MM）"
+    },
+    "spec": {
+      "type": "object",
+      "required": ["jackpotProbability", "hasLuckyTrigger", "typicalSpinsPerHour"],
+      "additionalProperties": false,
+      "properties": {
+        "jackpotProbability": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "description": "通常時大当たり・図柄揃い確率の分母（例: 319.7）"
+        },
+        "probabilityNote": {
+          "type": "string",
+          "description": "チャージ当たり含む実確率などの補足"
+        },
+        "rushEntryRate": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "RUSH 突入率（0.0〜1.0、引き戻し込み目安）"
+        },
+        "rushContinuationRate": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "RUSH（または LT）継続率（0.0〜1.0）"
+        },
+        "hasLuckyTrigger": {
+          "type": "boolean",
+          "description": "ラッキートリガー搭載有無"
+        },
+        "standardPayoutPerRound": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 300,
+          "description": "1Rあたり基準獲得出玉（玉）"
+        },
+        "expectedBallsPerFirstHit": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 30000,
+          "description": "初当たり1回あたり期待獲得玉数（参考値）"
+        },
+        "typicalSpinsPerHour": {
+          "type": "number",
+          "minimum": 80,
+          "maximum": 600,
+          "description": "通常時の標準回転速度（通常回転/時、デカヘソ機は 300〜450 等）"
+        },
+        "rushSpeedBallsPerHour": {
+          "type": ["number", "null"],
+          "minimum": 2000,
+          "maximum": 120000,
+          "description": "RUSH 中のおおよその出玉消化速度（玉/時）"
+        }
+      }
+    },
+    "borders": {
+      "type": "object",
+      "required": ["unit", "basis", "conditionNote", "rates"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string",
+          "const": "per_250_balls",
+          "description": "250玉あたり（4円パチンコ 1,000円あたり）の回転数"
+        },
+        "basis": {
+          "type": "string",
+          "enum": ["mixed_session_10h", "mixed_session_6h", "cash_only", "mixed_general"],
+          "description": "交換率別ボーダーの算出基準"
+        },
+        "conditionNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "算出前提（持ち玉比率・電サポ増減・出玉条件など）"
+        },
+        "rates": {
+          "type": "object",
+          "required": ["25"],
+          "additionalProperties": false,
+          "description": "100円あたり交換玉数キー（25=等価4.0円 / 28=3.57円 / 30=3.33円 / 33=3.03円 / 35=2.86円 / 40=2.50円）",
+          "properties": {
+            "25": { "type": "number", "minimum": 5, "maximum": 80 },
+            "28": { "type": "number", "minimum": 5, "maximum": 90 },
+            "30": { "type": "number", "minimum": 5, "maximum": 95 },
+            "33": { "type": "number", "minimum": 5, "maximum": 100 },
+            "35": { "type": "number", "minimum": 5, "maximum": 110 },
+            "40": { "type": "number", "minimum": 5, "maximum": 120 }
+          }
+        },
+        "cashOnlyRates": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "全現金投資時の参考ボーダー（任意）",
+          "properties": {
+            "25": { "type": "number", "minimum": 5, "maximum": 80 },
+            "28": { "type": "number", "minimum": 5, "maximum": 100 },
+            "30": { "type": "number", "minimum": 5, "maximum": 110 },
+            "33": { "type": "number", "minimum": 5, "maximum": 120 },
+            "35": { "type": "number", "minimum": 5, "maximum": 130 },
+            "40": { "type": "number", "minimum": 5, "maximum": 150 }
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["refs"],
+      "additionalProperties": false,
+      "properties": {
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["url", "siteName", "retrievedAt", "covers"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "siteName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retrievedAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "covers": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "p-rezero-2-129",
+  "name": "ぱちんこ Re:ゼロから始める異世界生活 season2 129ver.",
+  "shortName": "Pリゼロ2 129ver",
+  "maker": "大都技研",
+  "format": "P",
+  "category": "amadeji",
+  "releaseDate": "2026-03-02",
+  "spec": {
+    "jackpotProbability": 129.9,
+    "rushEntryRate": null,
+    "rushContinuationRate": 0.7,
+    "hasLuckyTrigger": true,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 200,
+    "rushSpeedBallsPerHour": 18000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "cash_only",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・全現金投資基準（持ち玉遊技時は等価ボーダー参照）",
+    "rates": {
+      "25": 15.8,
+      "28": 17.7,
+      "30": 19.0,
+      "33": 20.9,
+      "40": 25.3
+    }
+  },
+  "tags": [
+    "ライト",
+    "129",
+    "LT",
+    "リゼロ"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/daitogi/253619/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}

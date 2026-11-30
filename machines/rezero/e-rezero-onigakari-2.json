@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "e-rezero-onigakari-2",
+  "name": "e Re:ゼロから始める異世界生活 鬼がかり2",
+  "shortName": "eリゼロ 鬼がかり2",
+  "maker": "大都技研",
+  "format": "e",
+  "category": "max_lt",
+  "releaseDate": "2026-10-05",
+  "spec": {
+    "jackpotProbability": 349.9,
+    "rushEntryRate": null,
+    "rushContinuationRate": 0.77,
+    "hasLuckyTrigger": true,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 210,
+    "rushSpeedBallsPerHour": 30000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "rates": {
+      "25": 16.0,
+      "28": 16.6,
+      "30": 17.0,
+      "33": 17.6,
+      "40": 18.9
+    }
+  },
+  "tags": [
+    "スマパチ",
+    "349",
+    "リゼロ",
+    "大都技研",
+    "主力"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/daitogi/265026/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}

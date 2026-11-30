@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "p-ooumi-5",
+  "name": "P大海物語5",
+  "shortName": "P大海物語5",
+  "maker": "三洋",
+  "format": "P",
+  "category": "middle",
+  "releaseDate": "2023-02-06",
+  "spec": {
+    "jackpotProbability": 319.6,
+    "rushEntryRate": 0.6,
+    "rushContinuationRate": 0.715,
+    "hasLuckyTrigger": false,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 225,
+    "rushSpeedBallsPerHour": 18000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "rates": {
+      "25": 17.7,
+      "28": 18.6,
+      "30": 19.2,
+      "33": 20.1,
+      "40": 21.9
+    }
+  },
+  "tags": [
+    "ミドル",
+    "319",
+    "海物語",
+    "確変ループ",
+    "定番"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/sanyo/178616/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}

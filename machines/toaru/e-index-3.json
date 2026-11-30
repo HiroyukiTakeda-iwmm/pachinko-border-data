@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "e-index-3",
+  "name": "eとある魔術の禁書目録3",
+  "shortName": "eとある魔術の禁書目録3",
+  "maker": "藤商事",
+  "format": "e",
+  "category": "max_lt",
+  "releaseDate": "2026-11-02",
+  "spec": {
+    "jackpotProbability": 348.0,
+    "rushEntryRate": null,
+    "rushContinuationRate": 0.75,
+    "hasLuckyTrigger": true,
+    "standardPayoutPerRound": null,
+    "expectedBallsPerFirstHit": null,
+    "typicalSpinsPerHour": 200,
+    "rushSpeedBallsPerHour": 28000
+  },
+  "borders": {
+    "unit": "per_250_balls",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "rates": {
+      "25": 17.8,
+      "28": 18.9,
+      "30": 19.5,
+      "33": 20.4,
+      "40": 22.1
+    }
+  },
+  "tags": [
+    "スマパチ",
+    "348",
+    "LT3.0+",
+    "新台"
+  ],
+  "provenance": {
+    "refs": [
+      {
+        "url": "https://chonborista.com/pachinko/fujishouji/265019/",
+        "siteName": "ちょんぼりすた",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "spec",
+          "borders.rates"
+        ]
+      }
+    ]
+  },
+  "author": "iwmm",
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-30"
+}
