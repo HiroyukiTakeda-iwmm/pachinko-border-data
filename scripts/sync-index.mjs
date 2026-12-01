@@ -25,6 +25,7 @@ export function buildIndex(rootDir = ROOT_DIR, version = '1.0.0') {
       equalBorder: m.borders.rates['25'],
       file: relPath,
       tags: m.tags ?? [],
+      aliases: m.aliases ?? [],
       version: m.version,
       lastUpdated: m.lastUpdated,
     };
@@ -40,8 +41,27 @@ export function buildIndex(rootDir = ROOT_DIR, version = '1.0.0') {
   };
 }
 
+export function isIndexInSync(rootDir = ROOT_DIR, version = '1.0.0') {
+  const indexPath = path.join(rootDir, 'machines', 'index.json');
+  if (!fs.existsSync(indexPath)) return false;
+  const current = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const expected = buildIndex(rootDir, version);
+  const normalize = (obj) => JSON.stringify({ ...obj, updatedAt: '' });
+  return normalize(current) === normalize(expected);
+}
+
 if (process.argv[1] === __filename) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
+  const checkMode = process.argv.includes('--check');
+  if (checkMode) {
+    if (!isIndexInSync(ROOT_DIR, pkg.version)) {
+      console.error('ERROR: machines/index.json が最新ではありません。npm run sync:index を実行してください。');
+      process.exit(1);
+    }
+    console.log('OK: machines/index.json は同期済みです');
+    process.exit(0);
+  }
+
   const index = buildIndex(ROOT_DIR, pkg.version);
   const outPath = path.join(ROOT_DIR, 'machines', 'index.json');
   fs.writeFileSync(outPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');

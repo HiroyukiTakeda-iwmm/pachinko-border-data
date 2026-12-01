@@ -20,13 +20,12 @@
   "borders": {
     "unit": "per_250_balls",
     "basis": "mixed_session_10h",
-    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み実戦基準・電サポ増減なし",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み10時間(通常2000回転)基準・電サポ出玉増減なし・コンプリート機能非考慮",
     "rates": {
       "25": 16.7,
-      "28": 17.9,
-      "30": 18.2,
-      "33": 19.2,
-      "40": 20.6
+      "28": 18.2,
+      "30": 19.2,
+      "33": 20.6
     }
   },
   "tags": [
@@ -35,20 +34,37 @@
     "LT3.0+",
     "SANKYO"
   ],
+  "aliases": [
+    "えんえん",
+    "えんえん2",
+    "えんえんのしょうぼうたい",
+    "しんら",
+    "炎炎",
+    "炎炎2",
+    "シンラ"
+  ],
+  "notes": "ちょんぼりすた掲載表は引用元DMMぱちタウンの3.6円(27.5個)=17.9を3.5円欄へ1段ズレ転記しているため、一次引用元(DMMぱちタウン)原文の25/28/30/33玉値を採用。40玉(2.5円)は一次出典に未掲載のため省略。",
   "provenance": {
     "refs": [
+      {
+        "url": "https://p-town.dmm.com/machines/4810",
+        "siteName": "DMMぱちタウン",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "borders.rates"
+        ]
+      },
       {
         "url": "https://chonborista.com/pachinko/sankyo/235442/",
         "siteName": "ちょんぼりすた",
         "retrievedAt": "2026-11-30",
         "covers": [
-          "spec",
-          "borders.rates"
+          "spec"
         ]
       }
     ]
   },
   "author": "iwmm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "lastUpdated": "2026-11-30"
 }

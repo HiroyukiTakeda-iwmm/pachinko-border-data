@@ -83,12 +83,18 @@
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
           },
+          "aliases": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
           "version": {
             "type": "string",
             "pattern": "^\\d+\\.\\d+\\.\\d+$"
           },
           "lastUpdated": {
             "type": "string",
+            "format": "date",
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
           }
         }

@@ -8,8 +8,9 @@
 
 - **収録機種数**: 30 台（P機: 14 / スマパチ e機: 16）
 - **カテゴリ内訳**: LT・MAX 12台 / ミドル 6台 / ライトミドル 4台 / 甘デジ 8台
-- **主要5交換率（25/28/30/33/40玉）充足**: 30 / 30（100%）
+- **主要5交換率（25/28/30/33/40玉）充足**: 29 / 30（`e-enen-2-shinra` は一次出典 DMMぱちタウンに 40玉未掲載のため 25/28/30/33玉のみ収録）
 - **出典 HTTPS URL 充足**: 30 / 30（100%）
+- **期待獲得玉数充足**: 3 / 30
 
 ## アプリ側からの配信 URL
 
@@ -34,6 +35,7 @@
 ```bash
 npm install
 npm run sync:index      # machines/*/*.json から index.json を再生成
+npm run sync:index:check # index.json が最新と一致しているか検証（CI 用）
 npm run validate        # JSON Schema・交換率単調性・出典URL・index整合チェック
 npm test                # Vitest 実行
 npm run quality         # 品質・充足率レポート出力

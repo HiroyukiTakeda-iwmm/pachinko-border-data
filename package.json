@@ -23,6 +23,7 @@
     "validate:schema": "node scripts/validate.mjs --schema-only",
     "validate:index": "node scripts/validate.mjs --index-only",
     "sync:index": "node scripts/sync-index.mjs",
+    "sync:index:check": "node scripts/sync-index.mjs --check",
     "export:preset": "node scripts/export-preset-bundle.mjs",
     "quality": "node scripts/quality-report.mjs",
     "quality:json": "node scripts/quality-report.mjs --json",

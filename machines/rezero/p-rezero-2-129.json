@@ -9,46 +9,66 @@
   "releaseDate": "2026-03-02",
   "spec": {
     "jackpotProbability": 129.9,
-    "rushEntryRate": null,
+    "rushEntryRate": 0.5,
     "rushContinuationRate": 0.7,
     "hasLuckyTrigger": true,
     "standardPayoutPerRound": null,
-    "expectedBallsPerFirstHit": null,
+    "expectedBallsPerFirstHit": 2021,
     "typicalSpinsPerHour": 200,
     "rushSpeedBallsPerHour": 18000
   },
   "borders": {
     "unit": "per_250_balls",
-    "basis": "cash_only",
-    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・全現金投資基準（持ち玉遊技時は等価ボーダー参照）",
+    "basis": "mixed_session_10h",
+    "conditionNote": "4円パチンコ・1,000円(250玉)あたり・持ち玉遊技込み10時間(通常2000回転)基準・電サポ出玉増減-5%・コンプリート機能非考慮",
     "rates": {
-      "25": 15.8,
-      "28": 17.7,
-      "30": 19.0,
-      "33": 20.9,
-      "40": 25.3
+      "25": 16.1,
+      "28": 16.9,
+      "30": 17.3,
+      "33": 18,
+      "40": 19.4
     }
   },
   "tags": [
+    "甘デジ",
     "ライト",
     "129",
     "LT",
     "リゼロ"
   ],
+  "aliases": [
+    "りぜろ",
+    "りぜろ2",
+    "りぜろ129",
+    "あまりぜろ",
+    "リゼロ",
+    "リゼロ2",
+    "リゼロ129",
+    "だいと"
+  ],
+  "notes": "交換率別ボーダーおよび初当り期待出玉はDMMぱちタウン（10時間/通常2000回転・持ち玉遊技込み・電サポ出玉増減-5%）を採用。ちょんぼりすた掲載の右削りなし全現金基準（等価15.8・28玉17.7・30玉19.0・33玉20.9・40玉25.3、未丸め等価約15.82由来の丸め差+0.05以内）から持ち玉込み10時間基準へ統一。",
   "provenance": {
     "refs": [
+      {
+        "url": "https://p-town.dmm.com/machines/4971",
+        "siteName": "DMMぱちタウン",
+        "retrievedAt": "2026-11-30",
+        "covers": [
+          "borders.rates",
+          "spec.expectedBallsPerFirstHit"
+        ]
+      },
       {
         "url": "https://chonborista.com/pachinko/daitogi/253619/",
         "siteName": "ちょんぼりすた",
         "retrievedAt": "2026-11-30",
         "covers": [
-          "spec",
-          "borders.rates"
+          "spec"
         ]
       }
     ]
   },
   "author": "iwmm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "lastUpdated": "2026-11-30"
 }

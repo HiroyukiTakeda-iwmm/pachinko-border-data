@@ -9,7 +9,7 @@
   "releaseDate": "2022-08-22",
   "spec": {
     "jackpotProbability": 99.9,
-    "rushEntryRate": 1.0,
+    "rushEntryRate": 1,
     "rushContinuationRate": 0.413,
     "hasLuckyTrigger": false,
     "standardPayoutPerRound": null,
@@ -36,6 +36,16 @@
     "遊タイム",
     "1パチ定番"
   ],
+  "aliases": [
+    "うみ",
+    "うみものがたり",
+    "しんうみ",
+    "しんかい",
+    "しんうみものがたり",
+    "新海",
+    "甘海",
+    "さんよう"
+  ],
   "provenance": {
     "refs": [
       {
@@ -50,6 +60,6 @@
     ]
   },
   "author": "iwmm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "lastUpdated": "2026-11-30"
 }

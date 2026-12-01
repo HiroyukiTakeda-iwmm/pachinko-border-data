@@ -10,6 +10,13 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const RATE_KEYS_ORDERED = ['25', '28', '30', '33', '35', '40'];
+const CASH_ONLY_ROUNDING_TOLERANCE = 0.15;
+const SAFE_SLUG_PATTERN = /^[a-z0-9-]+$/;
+const FORBIDDEN_URL_PATTERNS = [
+  'vertexaisearch.cloud.google.com',
+  'example.com',
+  '...',
+];
 
 export function collectMachineFiles(machinesDir) {
   if (!fs.existsSync(machinesDir)) return [];
@@ -27,6 +34,39 @@ export function collectMachineFiles(machinesDir) {
     }
   }
   return entries.sort((a, b) => a.relPath.localeCompare(b.relPath));
+}
+
+export function validateMachineDirectoryLayout(machinesDir) {
+  if (!fs.existsSync(machinesDir)) return [];
+  const errors = [];
+  for (const dirent of fs.readdirSync(machinesDir, { withFileTypes: true })) {
+    if (dirent.name === '.DS_Store') continue;
+    if (!dirent.isDirectory()) {
+      if (dirent.name !== 'index.json') {
+        errors.push(`machines/${dirent.name}: machines/ 直下に index.json 以外のファイルは配置できません`);
+      }
+      continue;
+    }
+    if (!SAFE_SLUG_PATTERN.test(dirent.name)) {
+      errors.push(`machines/${dirent.name}: シリーズディレクトリ名は英小文字・数字・ハイフンのみ使用できます`);
+    }
+    errors.push(...validateSeriesDirectory(machinesDir, dirent.name));
+  }
+  return errors;
+}
+
+function validateSeriesDirectory(machinesDir, seriesName) {
+  const errors = [];
+  const seriesDir = path.join(machinesDir, seriesName);
+  for (const child of fs.readdirSync(seriesDir, { withFileTypes: true })) {
+    if (child.name === '.DS_Store') continue;
+    if (child.isDirectory()) {
+      errors.push(`machines/${seriesName}/${child.name}: 2階層を超えるディレクトリ配置は禁止です`);
+    } else if (!child.isFile() || !child.name.endsWith('.json')) {
+      errors.push(`machines/${seriesName}/${child.name}: シリーズ配下には .json ファイルのみ配置できます`);
+    }
+  }
+  return errors;
 }
 
 export function validateRatesMonotonicity(rates, label) {
@@ -47,6 +87,218 @@ export function validateRatesMonotonicity(rates, label) {
   return errors;
 }
 
+export function validateRatesCashOnlyCeiling(rates, eqBorder, label) {
+  if (typeof eqBorder !== 'number') return [];
+  const errors = [];
+  for (const key of RATE_KEYS_ORDERED) {
+    if (key === '25' || rates[key] === undefined) continue;
+    const rateNum = Number(key);
+    const theoreticalMax = eqBorder * (rateNum / 25);
+    const maxAllowed = theoreticalMax + CASH_ONLY_ROUNDING_TOLERANCE;
+    if (rates[key] > maxAllowed + 1e-9) {
+      errors.push(
+        `${label}: ${key}玉ボーダー(${rates[key]})が全現金理論上限(${theoreticalMax.toFixed(2)}+${CASH_ONLY_ROUNDING_TOLERANCE})を超過しています`,
+      );
+    }
+  }
+  return errors;
+}
+
+function validateCashOnlyRates(borders, relPath) {
+  const { rates, cashOnlyRates } = borders;
+  if (!cashOnlyRates) return [];
+  const eq = cashOnlyRates['25'] ?? rates['25'];
+  const errors = [
+    ...validateRatesMonotonicity(cashOnlyRates, `${relPath} borders.cashOnlyRates`),
+    ...validateRatesCashOnlyCeiling(cashOnlyRates, eq, `${relPath} borders.cashOnlyRates`),
+  ];
+  for (const key of RATE_KEYS_ORDERED) {
+    const mixed = rates[key];
+    const cashOnly = cashOnlyRates[key];
+    if (mixed !== undefined && cashOnly !== undefined && cashOnly + 0.05 < mixed) {
+      errors.push(
+        `${relPath}: 全現金ボーダー(${key}玉=${cashOnly})が持ち玉込みボーダー(${mixed})を下回っています`,
+      );
+    }
+  }
+  return errors;
+}
+
+function validateProvenanceUrls(refs, relPath) {
+  const errors = [];
+  for (const ref of refs) {
+    if (FORBIDDEN_URL_PATTERNS.some((pattern) => ref.url.includes(pattern))) {
+      errors.push(
+        `${relPath}: 出典 URL にリダイレクトURLまたは仮URLは使用できません (${ref.url})`,
+      );
+    }
+  }
+  return errors;
+}
+
+function checkTheoreticalEqualBorder(data, relPath) {
+  const prob = data.spec.jackpotProbability;
+  const expBalls = data.spec.expectedBallsPerFirstHit;
+  const eqBorder = data.borders.rates['25'];
+  if (!prob || !expBalls) return [];
+  const theoreticalEq = (250 * prob) / expBalls;
+  const relDiff = Math.abs(theoreticalEq - eqBorder) / eqBorder;
+  if (relDiff <= 0.25) return [];
+  return [
+    `${relPath}: 等価ボーダー(${eqBorder})と理論概算(${theoreticalEq.toFixed(1)})の乖離が大きいです (${(relDiff * 100).toFixed(0)}%)`,
+  ];
+}
+
+function validateMachineSemantics(data, relPath, errors, warnings) {
+  const eq = data.borders.rates['25'];
+  errors.push(...validateRatesMonotonicity(data.borders.rates, `${relPath} borders.rates`));
+  errors.push(...validateRatesCashOnlyCeiling(data.borders.rates, eq, `${relPath} borders.rates`));
+  errors.push(...validateCashOnlyRates(data.borders, relPath));
+  errors.push(...validateProvenanceUrls(data.provenance.refs, relPath));
+  warnings.push(...checkTheoreticalEqualBorder(data, relPath));
+}
+
+function loadJsonFile(absPath, label, errors) {
+  try {
+    return JSON.parse(fs.readFileSync(absPath, 'utf8'));
+  } catch (err) {
+    errors.push(`${label}: JSON パース失敗 (${err.message})`);
+    return null;
+  }
+}
+
+function createSchemaValidators(schemasDir) {
+  const ajv = new Ajv({ allErrors: true, strict: false });
+  addFormats(ajv);
+  const indexSchema = JSON.parse(
+    fs.readFileSync(path.join(schemasDir, 'index.schema.json'), 'utf8'),
+  );
+  const machineSchema = JSON.parse(
+    fs.readFileSync(path.join(schemasDir, 'machine.schema.json'), 'utf8'),
+  );
+  return {
+    validateIndexSchema: ajv.compile(indexSchema),
+    validateMachineSchema: ajv.compile(machineSchema),
+  };
+}
+
+function validateSingleMachineFile(
+  { relPath, absPath },
+  validateMachineSchema,
+  schemaOnly,
+  loadedMachines,
+  errors,
+  warnings,
+) {
+  const data = loadJsonFile(absPath, relPath, errors);
+  if (!data) return;
+
+  if (!validateMachineSchema(data)) {
+    for (const e of validateMachineSchema.errors ?? []) {
+      errors.push(`${relPath}: スキーマ違反 ${e.instancePath || '/'} ${e.message}`);
+    }
+    return;
+  }
+
+  const expectedFileName = `${data.id}.json`;
+  if (path.basename(relPath) !== expectedFileName) {
+    errors.push(
+      `${relPath}: ファイル名が id (${data.id}) と一致しません (期待: ${expectedFileName})`,
+    );
+  }
+  if (loadedMachines.has(data.id)) {
+    errors.push(`${relPath}: 重複した id (${data.id})`);
+  }
+  loadedMachines.set(data.id, { relPath, data });
+
+  if (!schemaOnly) {
+    validateMachineSemantics(data, relPath, errors, warnings);
+  }
+}
+
+function arraysEqual(a, b) {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function validateIndexEntryMatchesMachine(entry, loaded, errors) {
+  const m = loaded.data;
+  const scalarChecks = [
+    ['file', entry.file, loaded.relPath],
+    ['name', entry.name, m.name],
+    ['shortName', entry.shortName, m.shortName],
+    ['maker', entry.maker, m.maker],
+    ['format', entry.format, m.format],
+    ['category', entry.category, m.category],
+    ['hasLuckyTrigger', entry.hasLuckyTrigger, m.spec.hasLuckyTrigger],
+    ['jackpotProbability', entry.jackpotProbability, m.spec.jackpotProbability],
+    ['equalBorder', entry.equalBorder, m.borders.rates['25']],
+    ['version', entry.version, m.version],
+    ['lastUpdated', entry.lastUpdated, m.lastUpdated],
+  ];
+  for (const [field, indexVal, machineVal] of scalarChecks) {
+    if (indexVal !== machineVal) {
+      errors.push(
+        `machines/index.json: ${entry.id} の ${field} (${indexVal}) が本体 (${machineVal}) と不一致`,
+      );
+    }
+  }
+  if (!arraysEqual(entry.tags ?? [], m.tags ?? [])) {
+    errors.push(`machines/index.json: ${entry.id} の tags が本体と不一致`);
+  }
+  if (!arraysEqual(entry.aliases ?? [], m.aliases ?? [])) {
+    errors.push(`machines/index.json: ${entry.id} の aliases が本体と不一致`);
+  }
+}
+
+function validateIndexFile(
+  indexPath,
+  machinesDir,
+  machineFiles,
+  loadedMachines,
+  validateIndexSchema,
+  errors,
+) {
+  if (!fs.existsSync(indexPath)) {
+    errors.push('machines/index.json が存在しません');
+    return;
+  }
+  const indexData = loadJsonFile(indexPath, 'machines/index.json', errors);
+  if (!indexData) return;
+
+  if (!validateIndexSchema(indexData)) {
+    for (const e of validateIndexSchema.errors ?? []) {
+      errors.push(`machines/index.json: スキーマ違反 ${e.instancePath || '/'} ${e.message}`);
+    }
+    return;
+  }
+
+  const indexIds = new Set();
+  const indexFiles = new Set();
+  for (const entry of indexData.machines) {
+    if (indexIds.has(entry.id)) {
+      errors.push(`machines/index.json: 重複 id (${entry.id})`);
+    }
+    indexIds.add(entry.id);
+    indexFiles.add(entry.file);
+
+    const absMachinePath = path.join(machinesDir, entry.file);
+    if (!fs.existsSync(absMachinePath) || !fs.statSync(absMachinePath).isFile()) {
+      errors.push(`machines/index.json: 参照先ファイルが存在しません (${entry.file})`);
+      continue;
+    }
+    const loaded = loadedMachines.get(entry.id);
+    if (loaded) {
+      validateIndexEntryMatchesMachine(entry, loaded, errors);
+    }
+  }
+
+  for (const { relPath } of machineFiles) {
+    if (!indexFiles.has(relPath)) {
+      errors.push(`${relPath}: machines/index.json に未登録です`);
+    }
+  }
+}
+
 export function validateRepository(rootDir = ROOT_DIR, options = {}) {
   const { schemaOnly = false, indexOnly = false } = options;
   const errors = [];
@@ -55,163 +307,34 @@ export function validateRepository(rootDir = ROOT_DIR, options = {}) {
   const schemasDir = path.join(rootDir, 'schemas');
   const machinesDir = path.join(rootDir, 'machines');
   const indexPath = path.join(machinesDir, 'index.json');
-
-  const ajv = new Ajv({ allErrors: true, strict: false });
-  addFormats(ajv);
-
-  const indexSchema = JSON.parse(
-    fs.readFileSync(path.join(schemasDir, 'index.schema.json'), 'utf8'),
-  );
-  const machineSchema = JSON.parse(
-    fs.readFileSync(path.join(schemasDir, 'machine.schema.json'), 'utf8'),
-  );
-  const validateIndexSchema = ajv.compile(indexSchema);
-  const validateMachineSchema = ajv.compile(machineSchema);
+  const { validateIndexSchema, validateMachineSchema } = createSchemaValidators(schemasDir);
 
   const machineFiles = collectMachineFiles(machinesDir);
   const loadedMachines = new Map();
 
   if (!indexOnly) {
-    for (const { relPath, absPath } of machineFiles) {
-      let data;
-      try {
-        data = JSON.parse(fs.readFileSync(absPath, 'utf8'));
-      } catch (err) {
-        errors.push(`${relPath}: JSON パース失敗 (${err.message})`);
-        continue;
-      }
-
-      if (!validateMachineSchema(data)) {
-        for (const e of validateMachineSchema.errors ?? []) {
-          errors.push(`${relPath}: スキーマ違反 ${e.instancePath || '/'} ${e.message}`);
-        }
-        continue;
-      }
-
-      const expectedFileName = `${data.id}.json`;
-      if (path.basename(relPath) !== expectedFileName) {
-        errors.push(
-          `${relPath}: ファイル名が id (${data.id}) と一致しません (期待: ${expectedFileName})`,
-        );
-      }
-
-      if (loadedMachines.has(data.id)) {
-        errors.push(`${relPath}: 重複した id (${data.id})`);
-      }
-      loadedMachines.set(data.id, { relPath, data });
-
-      if (!schemaOnly) {
-        errors.push(...validateRatesMonotonicity(data.borders.rates, `${relPath} borders.rates`));
-        if (data.borders.cashOnlyRates) {
-          errors.push(
-            ...validateRatesMonotonicity(
-              data.borders.cashOnlyRates,
-              `${relPath} borders.cashOnlyRates`,
-            ),
-          );
-          for (const key of RATE_KEYS_ORDERED) {
-            const mixed = data.borders.rates[key];
-            const cashOnly = data.borders.cashOnlyRates[key];
-            if (mixed !== undefined && cashOnly !== undefined && cashOnly + 0.05 < mixed) {
-              errors.push(
-                `${relPath}: 全現金ボーダー(${key}玉=${cashOnly})が持ち玉込みボーダー(${mixed})を下回っています`,
-              );
-            }
-          }
-        }
-
-        // 理論等価ボーダーとの大幅乖離を警告
-        const prob = data.spec.jackpotProbability;
-        const expBalls = data.spec.expectedBallsPerFirstHit;
-        const eqBorder = data.borders.rates['25'];
-        if (prob && expBalls) {
-          const theoreticalEq = (250 * prob) / expBalls;
-          const relDiff = Math.abs(theoreticalEq - eqBorder) / eqBorder;
-          if (relDiff > 0.25) {
-            warnings.push(
-              `${relPath}: 等価ボーダー(${eqBorder})と理論概算(${theoreticalEq.toFixed(1)})の乖離が大きいです (${(relDiff * 100).toFixed(0)}%)`,
-            );
-          }
-        }
-
-        // 出典 URL のリダイレクト/仮URL拒否
-        for (const ref of data.provenance.refs) {
-          if (
-            ref.url.includes('vertexaisearch.cloud.google.com') ||
-            ref.url.includes('example.com')
-          ) {
-            errors.push(`${relPath}: 出典 URL にリダイレクトURLまたは仮URLは使用できません (${ref.url})`);
-          }
-        }
-      }
+    errors.push(...validateMachineDirectoryLayout(machinesDir));
+    for (const entry of machineFiles) {
+      validateSingleMachineFile(
+        entry,
+        validateMachineSchema,
+        schemaOnly,
+        loadedMachines,
+        errors,
+        warnings,
+      );
     }
   }
 
   if (!schemaOnly) {
-    if (!fs.existsSync(indexPath)) {
-      errors.push('machines/index.json が存在しません');
-    } else {
-      let indexData;
-      try {
-        indexData = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
-      } catch (err) {
-        errors.push(`machines/index.json: JSON パース失敗 (${err.message})`);
-      }
-
-      if (indexData) {
-        if (!validateIndexSchema(indexData)) {
-          for (const e of validateIndexSchema.errors ?? []) {
-            errors.push(`machines/index.json: スキーマ違反 ${e.instancePath || '/'} ${e.message}`);
-          }
-        } else {
-          const indexIds = new Set();
-          const indexFiles = new Set();
-          for (const entry of indexData.machines) {
-            if (indexIds.has(entry.id)) {
-              errors.push(`machines/index.json: 重複 id (${entry.id})`);
-            }
-            indexIds.add(entry.id);
-            indexFiles.add(entry.file);
-
-            const absMachinePath = path.join(machinesDir, entry.file);
-            if (!fs.existsSync(absMachinePath)) {
-              errors.push(`machines/index.json: 参照先ファイルが存在しません (${entry.file})`);
-              continue;
-            }
-            const loaded = loadedMachines.get(entry.id);
-            if (loaded) {
-              const m = loaded.data;
-              if (loaded.relPath !== entry.file) {
-                errors.push(`machines/index.json: ${entry.id} の file が不一致 (${entry.file} vs ${loaded.relPath})`);
-              }
-              if (m.name !== entry.name) {
-                errors.push(`machines/index.json: ${entry.id} の name が不一致`);
-              }
-              if (m.shortName !== entry.shortName) {
-                errors.push(`machines/index.json: ${entry.id} の shortName が不一致`);
-              }
-              if (m.borders.rates['25'] !== entry.equalBorder) {
-                errors.push(
-                  `machines/index.json: ${entry.id} の equalBorder (${entry.equalBorder}) が borders.rates["25"] (${m.borders.rates['25']}) と不一致`,
-                );
-              }
-              if (m.spec.jackpotProbability !== entry.jackpotProbability) {
-                errors.push(`machines/index.json: ${entry.id} の jackpotProbability が不一致`);
-              }
-              if (m.lastUpdated !== entry.lastUpdated) {
-                errors.push(`machines/index.json: ${entry.id} の lastUpdated が不一致`);
-              }
-            }
-          }
-
-          for (const { relPath } of machineFiles) {
-            if (!indexFiles.has(relPath)) {
-              errors.push(`${relPath}: machines/index.json に未登録です`);
-            }
-          }
-        }
-      }
-    }
+    validateIndexFile(
+      indexPath,
+      machinesDir,
+      machineFiles,
+      loadedMachines,
+      validateIndexSchema,
+      errors,
+    );
   }
 
   return {

@@ -170,6 +170,12 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "検索用のひらがな読み・略称・通称リスト"
+    },
     "notes": {
       "type": "string"
     },
@@ -197,6 +203,7 @@
               },
               "retrievedAt": {
                 "type": "string",
+                "format": "date",
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
               },
               "covers": {
@@ -219,6 +226,7 @@
     },
     "lastUpdated": {
       "type": "string",
+      "format": "date",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
   }
